@@ -202,7 +202,7 @@ class TerrariaDataPreprocessor:
                 encoded = df[col].astype(str).apply(
                     lambda x: self.label_encoders[col].transform([x])[0]
                     if x in self.label_encoders[col].classes_ else -1
-                )
+                ).values  # 轉換為 numpy array
 
             feature_list.append(encoded.reshape(-1, 1))
 

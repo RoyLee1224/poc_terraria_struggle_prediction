@@ -1,0 +1,433 @@
+[CONFIG] 使用設備: mps
+[CONFIG] 序列長度: 60, 步長: 30
+[CONFIG] 模型維度: Hidden=128, Heads=4, Layers=3
+======================================================================
+LSTM vs Transformer 性能對比測試
+使用所有三個 Quest 的數據集
+======================================================================
+
+[步驟 1] 載入所有 Quest 數據...
+TrainingQ1: 12 個文件
+TrainingQ2: 12 個文件
+TrainingQ3: 12 個文件
+
+總共 36 個 CSV 文件
+快速測試模式：使用每個 Quest 的前 3 個文件（共 9 個）
+
+使用的文件:
+  - TrainingQ1/P10_MITDMQuest.csv
+  - TrainingQ1/P11_MITDMQuest.csv
+  - TrainingQ1/P12_MITDMQuest.csv
+  - TrainingQ2/P10_MITDMQuestCombat.csv
+  - TrainingQ2/P11_MITDMQuestCombat.csv
+  - TrainingQ2/P12_MITDMQuestCombat2.csv
+  - TrainingQ3/P10_MITDMQuestCraft.csv
+  - TrainingQ3/P11_MITDMQuestCraft.csv
+  - TrainingQ3/P12_MITDMQuestCraft.csv
+[預處理] 讀取文件: ../Terraria Dataset/TrainingQ1/P10_MITDMQuest.csv
+  - 原始樣本數: 1682
+  - 原始特徵數: 41
+  - 清理後樣本數: 1682
+  - 掙扎樣本比例: 39.30%
+[特徵編碼] fit=True
+  - 總特徵數: 14
+  - 特徵名稱: ['X', 'Y', 'Current Health', 'Number Of Times Died', 'Enemies Killed', 'Tile at Location', 'Control Binding Used', 'Item Held By Player', 'Quest Started', 'Quest Completed', 'Chatting With NPC', 'Player Hitting Enemy', 'Using MineCart', 'UI Interaction']
+[預處理] 讀取文件: ../Terraria Dataset/TrainingQ1/P11_MITDMQuest.csv
+  - 原始樣本數: 27846
+  - 原始特徵數: 41
+  - 清理後樣本數: 27846
+  - 掙扎樣本比例: 11.65%
+[特徵編碼] fit=False
+[預處理] 讀取文件: ../Terraria Dataset/TrainingQ1/P12_MITDMQuest.csv
+  - 原始樣本數: 36005
+  - 原始特徵數: 41
+  - 清理後樣本數: 36005
+  - 掙扎樣本比例: 51.17%
+[特徵編碼] fit=False
+[預處理] 讀取文件: ../Terraria Dataset/TrainingQ2/P10_MITDMQuestCombat.csv
+  - 原始樣本數: 9256
+  - 原始特徵數: 41
+  - 清理後樣本數: 9256
+  - 掙扎樣本比例: 10.41%
+[特徵編碼] fit=False
+[預處理] 讀取文件: ../Terraria Dataset/TrainingQ2/P11_MITDMQuestCombat.csv
+  - 原始樣本數: 17408
+  - 原始特徵數: 41
+  - 清理後樣本數: 17408
+  - 掙扎樣本比例: 14.49%
+[特徵編碼] fit=False
+[預處理] 讀取文件: ../Terraria Dataset/TrainingQ2/P12_MITDMQuestCombat2.csv
+  - 原始樣本數: 14106
+  - 原始特徵數: 41
+  - 清理後樣本數: 14106
+  - 掙扎樣本比例: 37.03%
+[特徵編碼] fit=False
+[預處理] 讀取文件: ../Terraria Dataset/TrainingQ3/P10_MITDMQuestCraft.csv
+  - 原始樣本數: 7812
+  - 原始特徵數: 41
+  - 清理後樣本數: 7812
+  - 掙扎樣本比例: 12.33%
+[特徵編碼] fit=False
+[預處理] 讀取文件: ../Terraria Dataset/TrainingQ3/P11_MITDMQuestCraft.csv
+  - 原始樣本數: 36006
+  - 原始特徵數: 41
+  - 清理後樣本數: 36006
+  - 掙扎樣本比例: 51.83%
+[特徵編碼] fit=False
+[預處理] 讀取文件: ../Terraria Dataset/TrainingQ3/P12_MITDMQuestCraft.csv
+  - 原始樣本數: 36012
+  - 原始特徵數: 41
+  - 清理後樣本數: 36012
+  - 掙扎樣本比例: 40.16%
+[特徵編碼] fit=False
+
+[數據集統計]
+  - 總樣本數: 186133
+  - 特徵維度: 14
+  - 掙扎樣本: 65125 (34.99%)
+  - 正常樣本: 121008 (65.01%)
+
+[步驟 2] 創建 DataLoader...
+
+[DataLoader] 創建訓練/測試集...
+  - 訓練集: 148906 幀
+  - 測試集: 37227 幀
+[Dataset] 滑動視窗設定:
+  - 原始樣本數: 148906
+  - 序列長度: 60
+  - 步長: 30
+  - 生成窗口數: 4962
+[Dataset] 滑動視窗設定:
+  - 原始樣本數: 37227
+  - 序列長度: 60
+  - 步長: 30
+  - 生成窗口數: 1239
+
+[類別統計]
+  - 訓練集掙扎樣本: 49448 (33.21%)
+  - 建議 pos_weight: 2.01
+
+[DataLoader 完成]
+  - 訓練批次數: 78
+  - 測試批次數: 20
+
+數據集規模:
+  - 訓練樣本數: 4962
+  - 測試樣本數: 1239
+  - 特徵維度: 14
+  - Pos Weight: 2.01
+
+======================================================================
+訓練模型 1: LSTM-Attention
+======================================================================
+[Model] LSTM-Attention 初始化完成
+  - Hidden Dim: 128
+  - Num Layers: 3
+  - Total Params: 971,266
+
+LSTM 模型配置:
+  - Hidden Dim: 128
+  - Num Layers: 3
+  - Total Params: 971,266
+
+======================================================================
+開始訓練
+======================================================================
+
+Epoch [1/15] (5.60s)
+  Train Loss: 0.7928 | Train Acc: 0.6864
+  Test Loss: 1.1577 | Test AUC: 0.5247
+  Precision: 0.5257 | Recall: 0.6276 | F1: 0.5722
+  ✓ 保存最佳模型 (AUC: 0.5247)
+
+Epoch [2/15] (3.17s)
+  Train Loss: 0.6861 | Train Acc: 0.7439
+  Test Loss: 1.3819 | Test AUC: 0.5259
+  Precision: 0.3900 | Recall: 0.2687 | F1: 0.3182
+  ✓ 保存最佳模型 (AUC: 0.5259)
+  [Early Stopping] Counter: 1/7
+
+Epoch [3/15] (3.18s)
+  Train Loss: 0.6565 | Train Acc: 0.7594
+  Test Loss: 1.5963 | Test AUC: 0.5673
+  Precision: 0.2222 | Recall: 0.0845 | F1: 0.1224
+  ✓ 保存最佳模型 (AUC: 0.5673)
+  [Early Stopping] Counter: 2/7
+
+Epoch [4/15] (3.19s)
+  Train Loss: 0.6460 | Train Acc: 0.7576
+  Test Loss: 1.6584 | Test AUC: 0.5219
+  Precision: 0.2582 | Recall: 0.1056 | F1: 0.1499
+  [Early Stopping] Counter: 3/7
+
+Epoch [5/15] (3.16s)
+  Train Loss: 0.6399 | Train Acc: 0.7634
+  Test Loss: 1.6201 | Test AUC: 0.5403
+  Precision: 0.4757 | Recall: 0.3762 | F1: 0.4202
+  [Early Stopping] Counter: 4/7
+
+Epoch [6/15] (3.17s)
+  Train Loss: 0.6298 | Train Acc: 0.7638
+  Test Loss: 1.5368 | Test AUC: 0.5451
+  Precision: 0.2648 | Recall: 0.1113 | F1: 0.1568
+  [Early Stopping] Counter: 5/7
+
+Epoch [7/15] (3.17s)
+  Train Loss: 0.6190 | Train Acc: 0.7717
+  Test Loss: 1.8150 | Test AUC: 0.5558
+  Precision: 0.3386 | Recall: 0.1651 | F1: 0.2219
+  [Early Stopping] Counter: 6/7
+
+Epoch [8/15] (3.14s)
+  Train Loss: 0.6021 | Train Acc: 0.7838
+  Test Loss: 1.6818 | Test AUC: 0.5479
+  Precision: 0.4976 | Recall: 0.3916 | F1: 0.4382
+  [Early Stopping] Counter: 7/7
+
+[Early Stopping] 訓練在 Epoch 8 提前結束
+
+======================================================================
+訓練完成!
+  - 最佳 AUC: 0.5673 (Epoch 3)
+  - 模型保存於: ./checkpoints/lstm_all_quests/best_model.pth
+======================================================================
+
+
+[評估 LSTM 模型]
+
+======================================================================
+LSTM 模型評估結果
+======================================================================
+AUC-ROC:    0.5673
+Precision:  0.2222
+Recall:     0.0845
+F1-Score:   0.1224
+Accuracy:   0.4907
+
+======================================================================
+訓練模型 2: Transformer
+======================================================================
+[Model] TimeSeriesTransformer 初始化完成
+  - Input Dim: 14
+  - Hidden Dim: 128
+  - Num Heads: 4
+  - Num Layers: 3
+  - Total Params: 605,057
+
+Transformer 模型配置:
+  - Hidden Dim: 128
+  - Num Heads: 4
+  - Num Layers: 3
+  - Total Params: 605,057
+
+======================================================================
+開始訓練
+======================================================================
+
+Epoch [1/15] (3.19s)
+  Train Loss: 0.8917 | Train Acc: 0.5782
+  Test Loss: 1.0558 | Test AUC: 0.4873
+  Precision: 0.4658 | Recall: 0.4837 | F1: 0.4746
+  ✓ 保存最佳模型 (AUC: 0.4873)
+
+Epoch [2/15] (2.08s)
+  Train Loss: 0.8487 | Train Acc: 0.6223
+  Test Loss: 1.3528 | Test AUC: 0.4893
+  Precision: 0.2452 | Recall: 0.0979 | F1: 0.1399
+  ✓ 保存最佳模型 (AUC: 0.4893)
+  [Early Stopping] Counter: 1/7
+
+Epoch [3/15] (2.10s)
+  Train Loss: 0.8263 | Train Acc: 0.6403
+  Test Loss: 1.5432 | Test AUC: 0.5126
+  Precision: 0.2476 | Recall: 0.0979 | F1: 0.1403
+  ✓ 保存最佳模型 (AUC: 0.5126)
+  [Early Stopping] Counter: 2/7
+
+Epoch [4/15] (2.05s)
+  Train Loss: 0.8212 | Train Acc: 0.6473
+  Test Loss: 1.4863 | Test AUC: 0.5309
+  Precision: 0.2476 | Recall: 0.0979 | F1: 0.1403
+  ✓ 保存最佳模型 (AUC: 0.5309)
+  [Early Stopping] Counter: 3/7
+
+Epoch [5/15] (2.08s)
+  Train Loss: 0.8133 | Train Acc: 0.6532
+  Test Loss: 1.3503 | Test AUC: 0.5031
+  Precision: 0.2919 | Recall: 0.1670 | F1: 0.2125
+  [Early Stopping] Counter: 4/7
+
+Epoch [6/15] (2.06s)
+  Train Loss: 0.8119 | Train Acc: 0.6594
+  Test Loss: 1.5022 | Test AUC: 0.5526
+  Precision: 0.2476 | Recall: 0.0979 | F1: 0.1403
+  ✓ 保存最佳模型 (AUC: 0.5526)
+  [Early Stopping] Counter: 5/7
+
+Epoch [7/15] (2.06s)
+  Train Loss: 0.8021 | Train Acc: 0.6584
+  Test Loss: 1.5943 | Test AUC: 0.5500
+  Precision: 0.2476 | Recall: 0.0979 | F1: 0.1403
+  [Early Stopping] Counter: 6/7
+
+Epoch [8/15] (2.09s)
+  Train Loss: 0.8038 | Train Acc: 0.6588
+  Test Loss: 1.5328 | Test AUC: 0.5868
+  Precision: 0.2464 | Recall: 0.0979 | F1: 0.1401
+  ✓ 保存最佳模型 (AUC: 0.5868)
+  [Early Stopping] Counter: 7/7
+
+[Early Stopping] 訓練在 Epoch 8 提前結束
+
+======================================================================
+訓練完成!
+  - 最佳 AUC: 0.5868 (Epoch 8)
+  - 模型保存於: ./checkpoints/transformer_all_quests/best_model.pth
+======================================================================
+
+
+[評估 Transformer 模型]
+
+======================================================================
+Transformer 模型評估結果
+======================================================================
+AUC-ROC:    0.5868
+Precision:  0.2464
+Recall:     0.0979
+F1-Score:   0.1401
+Accuracy:   0.4948
+
+======================================================================
+性能對比總結 - 所有 Quest 數據集
+======================================================================
+
+指標                      LSTM  Transformer         差異           勝者
+-----------------------------------------------------------------
+AUC-ROC               0.5673       0.5868    +0.0195 Transformer ✓
+Precision             0.2222       0.2464    +0.0242 Transformer ✓
+Recall                0.0845       0.0979    +0.0134 Transformer ✓
+F1-Score              0.1224       0.1401    +0.0177 Transformer ✓
+Accuracy              0.4907       0.4948    +0.0040 Transformer ✓
+
+======================================================================
+總結: LSTM 勝 0 項, Transformer 勝 5 項
+======================================================================
+
+======================================================================
+跨 Quest 泛化能力分析
+======================================================================
+
+實驗設計說明:
+  - 使用來自 3 個不同 Quest 的數據混合訓練
+  - 測試集包含所有 3 個 Quest 的樣本
+  - 這測試了模型的「跨任務泛化能力」
+
+意義:
+  - 如果模型在混合數據集上表現好，說明它學到了
+    「通用的掙扎模式」，而不是特定 Quest 的偏差
+  - 這對實際應用很重要（新 Quest 也能預測）
+
+性能對比:
+  單一 Quest (Q1, 3 文件):
+    - LSTM AUC:        0.6016
+    - Transformer AUC: 0.6121
+
+  混合 Quest (Q1+Q2+Q3, 9 文件):
+    - LSTM AUC:        0.5673
+    - Transformer AUC: 0.5868
+
+  改進:
+    - LSTM:        -0.0343 (-5.7%)
+    - Transformer: -0.0253 (-4.1%)
+
+======================================================================
+LSTM 詳細評估報告
+======================================================================
+
+======================================================================
+詳細評估報告
+======================================================================
+
+分類報告:
+              precision    recall  f1-score   support
+
+ No Struggle     0.5418    0.7855    0.6413       718
+    Struggle     0.2222    0.0845    0.1224       521
+
+    accuracy                         0.4907      1239
+   macro avg     0.3820    0.4350    0.3818      1239
+weighted avg     0.4074    0.4907    0.4231      1239
+
+
+混淆矩陣:
+                預測
+              0(正常)  1(掙扎)
+實際 0(正常)       564     154
+     1(掙扎)       477      44
+
+AUC-ROC: 0.5673
+
+業務解讀:
+  - 正確識別掙扎: 44 次（召回率: 8.45%）
+  - 誤報（煩人）: 154 次（誤報率: 21.45%）
+  - 漏報（錯失幫助時機）: 477 次
+
+======================================================================
+
+
+======================================================================
+Transformer 詳細評估報告
+======================================================================
+
+======================================================================
+詳細評估報告
+======================================================================
+
+分類報告:
+              precision    recall  f1-score   support
+
+ No Struggle     0.5446    0.7827    0.6423       718
+    Struggle     0.2464    0.0979    0.1401       521
+
+    accuracy                         0.4948      1239
+   macro avg     0.3955    0.4403    0.3912      1239
+weighted avg     0.4192    0.4948    0.4311      1239
+
+
+混淆矩陣:
+                預測
+              0(正常)  1(掙扎)
+實際 0(正常)       562     156
+     1(掙扎)       470      51
+
+AUC-ROC: 0.5868
+
+業務解讀:
+  - 正確識別掙扎: 51 次（召回率: 9.79%）
+  - 誤報（煩人）: 156 次（誤報率: 21.73%）
+  - 漏報（錯失幫助時機）: 470 次
+
+======================================================================
+
+
+======================================================================
+最終建議
+======================================================================
+
+✓ 推薦使用: Transformer
+
+專題報告中應強調:
+  1. 使用了「所有三個 Quest」的數據，證明模型泛化能力
+  2. 對比了「單一 Quest vs. 混合 Quest」的性能差異
+  3. 分析了「為什麼某個模型更適合跨任務預測」
+  4. 提供詳細的可解釋性分析（Attention 視覺化）
+
+下一步:
+  - 如果要完整訓練，修改代碼使用所有 36 個文件
+  - 生成可解釋性分析:
+    python main.py --mode interpret --model_type transformer
+
+======================================================================
+測試完成！
+======================================================================
+

@@ -1,0 +1,427 @@
+[CONFIG] 使用設備: mps
+[CONFIG] 序列長度: 60, 步長: 30
+[CONFIG] 模型維度: Hidden=128, Heads=4, Layers=3
+======================================================================
+LSTM vs Transformer 性能對比測試
+======================================================================
+
+[步驟 1] 載入數據...
+使用 3 個 CSV 文件:
+  - P16_MITDMQuest.csv
+  - P11_MITDMQuest.csv
+  - P19_MITDMQuest.csv
+[預處理] 讀取文件: ../Terraria Dataset/TrainingQ1/P16_MITDMQuest.csv
+  - 原始樣本數: 32588
+  - 原始特徵數: 41
+  - 清理後樣本數: 32588
+  - 掙扎樣本比例: 14.93%
+[特徵編碼] fit=True
+  - 總特徵數: 14
+  - 特徵名稱: ['X', 'Y', 'Current Health', 'Number Of Times Died', 'Enemies Killed', 'Tile at Location', 'Control Binding Used', 'Item Held By Player', 'Quest Started', 'Quest Completed', 'Chatting With NPC', 'Player Hitting Enemy', 'Using MineCart', 'UI Interaction']
+[預處理] 讀取文件: ../Terraria Dataset/TrainingQ1/P11_MITDMQuest.csv
+  - 原始樣本數: 27846
+  - 原始特徵數: 41
+  - 清理後樣本數: 27846
+  - 掙扎樣本比例: 11.65%
+[特徵編碼] fit=False
+[預處理] 讀取文件: ../Terraria Dataset/TrainingQ1/P19_MITDMQuest.csv
+  - 原始樣本數: 36006
+  - 原始特徵數: 41
+  - 清理後樣本數: 36006
+  - 掙扎樣本比例: 35.84%
+[特徵編碼] fit=False
+
+[數據集統計]
+  - 總樣本數: 96440
+  - 特徵維度: 14
+  - 掙扎樣本: 21010 (21.79%)
+  - 正常樣本: 75430 (78.21%)
+
+[步驟 2] 創建 DataLoader...
+
+[DataLoader] 創建訓練/測試集...
+  - 訓練集: 77152 幀
+  - 測試集: 19288 幀
+[Dataset] 滑動視窗設定:
+  - 原始樣本數: 77152
+  - 序列長度: 60
+  - 步長: 30
+  - 生成窗口數: 2570
+[Dataset] 滑動視窗設定:
+  - 原始樣本數: 19288
+  - 序列長度: 60
+  - 步長: 30
+  - 生成窗口數: 641
+
+[類別統計]
+  - 訓練集掙扎樣本: 10963 (14.21%)
+  - 建議 pos_weight: 6.04
+
+[DataLoader 完成]
+  - 訓練批次數: 81
+  - 測試批次數: 21
+
+======================================================================
+訓練模型 1: LSTM-Attention
+======================================================================
+[Model] LSTM-Attention 初始化完成
+  - Hidden Dim: 128
+  - Num Layers: 3
+  - Total Params: 971,266
+
+======================================================================
+開始訓練
+======================================================================
+
+Epoch [1/10] (10.22s)
+  Train Loss: 1.1399 | Train Acc: 0.6393
+  Test Loss: 2.5252 | Test AUC: 0.5371
+  Precision: 0.5367 | Recall: 0.7237 | F1: 0.6164
+  ✓ 保存最佳模型 (AUC: 0.5371)
+
+Epoch [2/10] (2.57s)
+  Train Loss: 1.0238 | Train Acc: 0.6284
+  Test Loss: 2.8838 | Test AUC: 0.5678
+  Precision: 0.5828 | Recall: 0.5706 | F1: 0.5766
+  ✓ 保存最佳模型 (AUC: 0.5678)
+  [Early Stopping] Counter: 1/5
+
+Epoch [3/10] (2.57s)
+  Train Loss: 0.9250 | Train Acc: 0.6665
+  Test Loss: 2.1810 | Test AUC: 0.5707
+  Precision: 0.5442 | Recall: 0.8318 | F1: 0.6580
+  ✓ 保存最佳模型 (AUC: 0.5707)
+
+Epoch [4/10] (2.55s)
+  Train Loss: 0.8579 | Train Acc: 0.6996
+  Test Loss: 2.9272 | Test AUC: 0.5668
+  Precision: 0.5774 | Recall: 0.5826 | F1: 0.5800
+  [Early Stopping] Counter: 1/5
+
+Epoch [5/10] (2.55s)
+  Train Loss: 0.7748 | Train Acc: 0.7261
+  Test Loss: 2.4356 | Test AUC: 0.6016
+  Precision: 0.5556 | Recall: 0.7808 | F1: 0.6492
+  ✓ 保存最佳模型 (AUC: 0.6016)
+  [Early Stopping] Counter: 2/5
+
+Epoch [6/10] (2.54s)
+  Train Loss: 0.7377 | Train Acc: 0.7233
+  Test Loss: 2.8383 | Test AUC: 0.5996
+  Precision: 0.5858 | Recall: 0.6456 | F1: 0.6143
+  [Early Stopping] Counter: 3/5
+
+Epoch [7/10] (2.54s)
+  Train Loss: 0.7128 | Train Acc: 0.7432
+  Test Loss: 3.1891 | Test AUC: 0.5784
+  Precision: 0.5556 | Recall: 0.6156 | F1: 0.5840
+  [Early Stopping] Counter: 4/5
+
+Epoch [8/10] (2.55s)
+  Train Loss: 0.6567 | Train Acc: 0.7611
+  Test Loss: 3.4767 | Test AUC: 0.5847
+  Precision: 0.5960 | Recall: 0.5405 | F1: 0.5669
+  [Early Stopping] Counter: 5/5
+
+[Early Stopping] 訓練在 Epoch 8 提前結束
+
+======================================================================
+訓練完成!
+  - 最佳 AUC: 0.6016 (Epoch 5)
+  - 模型保存於: ./checkpoints/lstm/best_model.pth
+======================================================================
+
+
+[評估 LSTM 模型]
+Traceback (most recent call last):
+  File "/Users/lizhechen/Desktop/ML/project/terraria_struggle_prediction/compare_models.py", line 79, in <module>
+    checkpoint = torch.load('./checkpoints/lstm/best_model.pth', map_location=config.DEVICE)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/lizhechen/.pyenv/versions/3.11.12/lib/python3.11/site-packages/torch/serialization.py", line 1548, in load
+    raise pickle.UnpicklingError(_get_wo_message(str(e))) from None
+_pickle.UnpicklingError: Weights only load failed. This file can still be loaded, to do so you have two options, [1mdo those steps only if you trust the source of the checkpoint[0m. 
+	(1) In PyTorch 2.6, we changed the default value of the `weights_only` argument in `torch.load` from `False` to `True`. Re-running `torch.load` with `weights_only` set to `False` will likely succeed, but it can result in arbitrary code execution. Do it only if you got the file from a trusted source.
+	(2) Alternatively, to load with `weights_only=True` please check the recommended steps in the following error message.
+	WeightsUnpickler error: Unsupported global: GLOBAL numpy._core.multiarray.scalar was not an allowed global by default. Please use `torch.serialization.add_safe_globals([numpy._core.multiarray.scalar])` or the `torch.serialization.safe_globals([numpy._core.multiarray.scalar])` context manager to allowlist this global if you trust this class/function.
+
+Check the documentation of torch.load to learn more about types accepted by default with weights_only https://pytorch.org/docs/stable/generated/torch.load.html.
+[CONFIG] 使用設備: mps
+[CONFIG] 序列長度: 60, 步長: 30
+[CONFIG] 模型維度: Hidden=128, Heads=4, Layers=3
+======================================================================
+LSTM vs Transformer 性能對比測試
+======================================================================
+
+[步驟 1] 載入數據...
+使用 3 個 CSV 文件:
+  - P16_MITDMQuest.csv
+  - P11_MITDMQuest.csv
+  - P19_MITDMQuest.csv
+[預處理] 讀取文件: ../Terraria Dataset/TrainingQ1/P16_MITDMQuest.csv
+  - 原始樣本數: 32588
+  - 原始特徵數: 41
+  - 清理後樣本數: 32588
+  - 掙扎樣本比例: 14.93%
+[特徵編碼] fit=True
+  - 總特徵數: 14
+  - 特徵名稱: ['X', 'Y', 'Current Health', 'Number Of Times Died', 'Enemies Killed', 'Tile at Location', 'Control Binding Used', 'Item Held By Player', 'Quest Started', 'Quest Completed', 'Chatting With NPC', 'Player Hitting Enemy', 'Using MineCart', 'UI Interaction']
+[預處理] 讀取文件: ../Terraria Dataset/TrainingQ1/P11_MITDMQuest.csv
+  - 原始樣本數: 27846
+  - 原始特徵數: 41
+  - 清理後樣本數: 27846
+  - 掙扎樣本比例: 11.65%
+[特徵編碼] fit=False
+[預處理] 讀取文件: ../Terraria Dataset/TrainingQ1/P19_MITDMQuest.csv
+  - 原始樣本數: 36006
+  - 原始特徵數: 41
+  - 清理後樣本數: 36006
+  - 掙扎樣本比例: 35.84%
+[特徵編碼] fit=False
+
+[數據集統計]
+  - 總樣本數: 96440
+  - 特徵維度: 14
+  - 掙扎樣本: 21010 (21.79%)
+  - 正常樣本: 75430 (78.21%)
+
+[步驟 2] 創建 DataLoader...
+
+[DataLoader] 創建訓練/測試集...
+  - 訓練集: 77152 幀
+  - 測試集: 19288 幀
+[Dataset] 滑動視窗設定:
+  - 原始樣本數: 77152
+  - 序列長度: 60
+  - 步長: 30
+  - 生成窗口數: 2570
+[Dataset] 滑動視窗設定:
+  - 原始樣本數: 19288
+  - 序列長度: 60
+  - 步長: 30
+  - 生成窗口數: 641
+
+[類別統計]
+  - 訓練集掙扎樣本: 10963 (14.21%)
+  - 建議 pos_weight: 6.04
+
+[DataLoader 完成]
+  - 訓練批次數: 81
+  - 測試批次數: 21
+
+======================================================================
+訓練模型 1: LSTM-Attention
+======================================================================
+[Model] LSTM-Attention 初始化完成
+  - Hidden Dim: 128
+  - Num Layers: 3
+  - Total Params: 971,266
+
+======================================================================
+開始訓練
+======================================================================
+
+Epoch [1/10] (3.02s)
+  Train Loss: 1.1399 | Train Acc: 0.6393
+  Test Loss: 2.5252 | Test AUC: 0.5371
+  Precision: 0.5367 | Recall: 0.7237 | F1: 0.6164
+  ✓ 保存最佳模型 (AUC: 0.5371)
+
+Epoch [2/10] (2.56s)
+  Train Loss: 1.0238 | Train Acc: 0.6284
+  Test Loss: 2.8838 | Test AUC: 0.5678
+  Precision: 0.5828 | Recall: 0.5706 | F1: 0.5766
+  ✓ 保存最佳模型 (AUC: 0.5678)
+  [Early Stopping] Counter: 1/5
+
+Epoch [3/10] (2.55s)
+  Train Loss: 0.9250 | Train Acc: 0.6665
+  Test Loss: 2.1810 | Test AUC: 0.5707
+  Precision: 0.5442 | Recall: 0.8318 | F1: 0.6580
+  ✓ 保存最佳模型 (AUC: 0.5707)
+
+Epoch [4/10] (2.55s)
+  Train Loss: 0.8579 | Train Acc: 0.6996
+  Test Loss: 2.9272 | Test AUC: 0.5668
+  Precision: 0.5774 | Recall: 0.5826 | F1: 0.5800
+  [Early Stopping] Counter: 1/5
+
+Epoch [5/10] (2.56s)
+  Train Loss: 0.7748 | Train Acc: 0.7261
+  Test Loss: 2.4356 | Test AUC: 0.6016
+  Precision: 0.5556 | Recall: 0.7808 | F1: 0.6492
+  ✓ 保存最佳模型 (AUC: 0.6016)
+  [Early Stopping] Counter: 2/5
+
+Epoch [6/10] (2.55s)
+  Train Loss: 0.7377 | Train Acc: 0.7233
+  Test Loss: 2.8383 | Test AUC: 0.5996
+  Precision: 0.5858 | Recall: 0.6456 | F1: 0.6143
+  [Early Stopping] Counter: 3/5
+
+Epoch [7/10] (2.55s)
+  Train Loss: 0.7128 | Train Acc: 0.7432
+  Test Loss: 3.1891 | Test AUC: 0.5784
+  Precision: 0.5556 | Recall: 0.6156 | F1: 0.5840
+  [Early Stopping] Counter: 4/5
+
+Epoch [8/10] (2.54s)
+  Train Loss: 0.6567 | Train Acc: 0.7611
+  Test Loss: 3.4767 | Test AUC: 0.5847
+  Precision: 0.5960 | Recall: 0.5405 | F1: 0.5669
+  [Early Stopping] Counter: 5/5
+
+[Early Stopping] 訓練在 Epoch 8 提前結束
+
+======================================================================
+訓練完成!
+  - 最佳 AUC: 0.6016 (Epoch 5)
+  - 模型保存於: ./checkpoints/lstm/best_model.pth
+======================================================================
+
+
+[評估 LSTM 模型]
+
+======================================================================
+LSTM 模型評估結果
+======================================================================
+AUC-ROC:    0.6016
+Precision:  0.5556
+Recall:     0.7808
+F1-Score:   0.6492
+Accuracy:   0.5616
+
+======================================================================
+訓練模型 2: Transformer
+======================================================================
+[Model] TimeSeriesTransformer 初始化完成
+  - Input Dim: 14
+  - Hidden Dim: 128
+  - Num Heads: 4
+  - Num Layers: 3
+  - Total Params: 605,057
+
+======================================================================
+開始訓練
+======================================================================
+
+Epoch [1/10] (5.31s)
+  Train Loss: 1.1807 | Train Acc: 0.5163
+  Test Loss: 2.5505 | Test AUC: 0.5277
+  Precision: 0.5604 | Recall: 0.6126 | F1: 0.5854
+  ✓ 保存最佳模型 (AUC: 0.5277)
+
+Epoch [2/10] (1.85s)
+  Train Loss: 1.1514 | Train Acc: 0.5611
+  Test Loss: 2.4774 | Test AUC: 0.5301
+  Precision: 0.5408 | Recall: 0.6366 | F1: 0.5848
+  ✓ 保存最佳模型 (AUC: 0.5301)
+
+Epoch [3/10] (1.37s)
+  Train Loss: 1.1349 | Train Acc: 0.5623
+  Test Loss: 2.0502 | Test AUC: 0.5411
+  Precision: 0.5229 | Recall: 0.8919 | F1: 0.6593
+  ✓ 保存最佳模型 (AUC: 0.5411)
+
+Epoch [4/10] (1.35s)
+  Train Loss: 1.1134 | Train Acc: 0.5549
+  Test Loss: 2.7490 | Test AUC: 0.5452
+  Precision: 0.5903 | Recall: 0.5495 | F1: 0.5692
+  ✓ 保存最佳模型 (AUC: 0.5452)
+  [Early Stopping] Counter: 1/5
+
+Epoch [5/10] (1.35s)
+  Train Loss: 1.1043 | Train Acc: 0.5942
+  Test Loss: 2.7106 | Test AUC: 0.5630
+  Precision: 0.5517 | Recall: 0.4324 | F1: 0.4848
+  ✓ 保存最佳模型 (AUC: 0.5630)
+  [Early Stopping] Counter: 2/5
+
+Epoch [6/10] (1.73s)
+  Train Loss: 1.0610 | Train Acc: 0.6148
+  Test Loss: 1.6919 | Test AUC: 0.5791
+  Precision: 0.5195 | Recall: 1.0000 | F1: 0.6838
+  ✓ 保存最佳模型 (AUC: 0.5791)
+
+Epoch [7/10] (1.43s)
+  Train Loss: 1.0512 | Train Acc: 0.5840
+  Test Loss: 2.5572 | Test AUC: 0.5918
+  Precision: 0.6091 | Recall: 0.6036 | F1: 0.6063
+  ✓ 保存最佳模型 (AUC: 0.5918)
+  [Early Stopping] Counter: 1/5
+
+Epoch [8/10] (1.35s)
+  Train Loss: 1.0317 | Train Acc: 0.6089
+  Test Loss: 2.4287 | Test AUC: 0.6121
+  Precision: 0.6108 | Recall: 0.6126 | F1: 0.6117
+  ✓ 保存最佳模型 (AUC: 0.6121)
+  [Early Stopping] Counter: 2/5
+
+Epoch [9/10] (1.43s)
+  Train Loss: 1.0275 | Train Acc: 0.6121
+  Test Loss: 1.8294 | Test AUC: 0.6061
+  Precision: 0.5216 | Recall: 0.9790 | F1: 0.6806
+  [Early Stopping] Counter: 3/5
+
+Epoch [10/10] (1.35s)
+  Train Loss: 1.0117 | Train Acc: 0.6074
+  Test Loss: 2.2790 | Test AUC: 0.6120
+  Precision: 0.5825 | Recall: 0.7207 | F1: 0.6443
+  [Early Stopping] Counter: 4/5
+
+======================================================================
+訓練完成!
+  - 最佳 AUC: 0.6121 (Epoch 8)
+  - 模型保存於: ./checkpoints/transformer/best_model.pth
+======================================================================
+
+
+[評估 Transformer 模型]
+
+======================================================================
+Transformer 模型評估結果
+======================================================================
+AUC-ROC:    0.6121
+Precision:  0.6108
+Recall:     0.6126
+F1-Score:   0.6117
+Accuracy:   0.5959
+
+======================================================================
+性能對比總結
+======================================================================
+
+指標                      LSTM  Transformer         勝者
+-------------------------------------------------------
+AUC-ROC               0.6016       0.6121 Transformer ✓
+Precision             0.5556       0.6108 Transformer ✓
+Recall                0.7808       0.6126     LSTM ✓
+F1-Score              0.6492       0.6117     LSTM ✓
+Accuracy              0.5616       0.5959 Transformer ✓
+
+======================================================================
+總結: LSTM 勝 2 項, Transformer 勝 3 項
+======================================================================
+
+模型複雜度對比:
+  LSTM 參數量:        971,266
+  Transformer 參數量: 605,057
+  差異:              366,209 (-37.7%)
+
+======================================================================
+建議
+======================================================================
+✓ Transformer 在此數據集上表現更好！
+
+可能原因:
+  - Self-Attention 更好地捕捉長距離依賴
+  - 並行計算效率更高
+  - 對複雜時序模式建模能力更強
+
+建議:
+  - 專題使用 Transformer 作為主要模型
+  - 需要用梯度方法提取 Attention 近似值
+
+注意: 這只是快速測試（10 epochs, 3 個文件）
+完整訓練建議使用所有數據 + 50 epochs
+======================================================================
+

@@ -241,7 +241,7 @@ def train_model(
     # ========== 損失函數（處理類別不平衡） ==========
     # pos_weight: 正樣本的權重，通常設為 (負樣本數 / 正樣本數)
     criterion = nn.BCEWithLogitsLoss(
-        pos_weight=torch.tensor([pos_weight]).to(device)
+        pos_weight=torch.tensor([pos_weight], dtype=torch.float32).to(device)
     )
 
     # ========== 優化器 ==========
@@ -252,8 +252,7 @@ def train_model(
         optimizer,
         mode='min',
         factor=0.5,
-        patience=5,
-        verbose=True
+        patience=5
     )
 
     # ========== Early Stopping ==========
